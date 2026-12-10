@@ -55,9 +55,9 @@ Berikut adalah visualisasi relasi antar tabel (Star Schema) pada Data Warehouse 
 Berikut adalah bukti alur transformasi data menggunakan Pentaho Spoon:
 - **ETL Dimensi Pasien (SCD Type 2):**
   ![ETL Dim Patient](assets/img/etl_dim_patient.png)
-- **ETL Fakta Encounter:**
+- **ETL Fact Encounter:**
   ![ETL Fact Encounter](assets/img/etl_fact_encounter.png)
-- **ETL Fact Claim Lifestyle
+- **ETL Fact Claim Lifestyle**
   ![ETL Fact Claim Lifestyle](images/etl_fact_claim_lifestyle.jpg)
 
 **Bukti Eksekusi Berhasil (Finished):**
