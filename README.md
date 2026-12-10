@@ -57,6 +57,8 @@ Berikut adalah bukti alur transformasi data menggunakan Pentaho Spoon:
   ![ETL Dim Patient](assets/img/etl_dim_patient.png)
 - **ETL Fakta Encounter:**
   ![ETL Fact Encounter](assets/img/etl_fact_encounter.png)
+- **ETL Fact Claim Lifestyle
+  ![ETL Fact Claim Lifestyle](images/etl_fact_claim_lifestyle.jpg)
 
 **Bukti Eksekusi Berhasil (Finished):**
 ![Pentaho Success](assets/img/pentaho_success.png)
