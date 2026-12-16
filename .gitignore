@@ -1,0 +1,9 @@
+# Dump database sangat besar (81 MB & 34 MB) - jangan di-push ke GitHub
+oltp_rumahsakit.sql
+dw_rumahsakit.sql
+
+# File lokal / sampah
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
