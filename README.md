@@ -59,6 +59,8 @@ Berikut adalah bukti alur transformasi data menggunakan Pentaho Spoon:
   ![ETL Fact Encounter](assets/img/etl_fact_encounter.png)
 - **ETL Fact Claim Lifestyle**
   ![ETL Fact Claim Lifestyle](images/etl_fact_claim_lifestyle.jpg)
+- **ETL Fact Claim Lifestyle**
+  ![ETL Fact Organization Monthly](images/etl_fact_organization_monthly.jpeg)
 
 **Bukti Eksekusi Berhasil (Finished):**
 ![Pentaho Success](assets/img/pentaho_success.png)
