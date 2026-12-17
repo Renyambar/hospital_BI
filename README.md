@@ -285,7 +285,7 @@ Dashboard menggunakan tujuh KPI untuk mengevaluasi kunjungan, jangkauan pasien, 
 | KPI 6 | Card dan line chart berdasarkan periode penyelesaian |
 | KPI 7 | Card dan column chart untuk outstanding claim |
 
-![Contoh visualisasi KPI]()
+![Contoh visualisasi KPI](images/Visualisasi-dashboard.png)
 
 Gambar 13. Contoh visualisasi KPI Power BI.
 
