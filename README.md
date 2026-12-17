@@ -6,12 +6,12 @@ Repositori ini berisi dokumentasi proyek Case Method mata kuliah Business Intell
 
 | No. | Nama | NIM |
 |---:|---|---|
-| 1 | Mohamat Fauzi Rohman | 244107020 |
-| 2 | M Firman Aditiasmara | 244107020 |
-| 3 | M. Adhitya Yusuf Al-Ayyubi | 244107020 |
+| 1 | Mohamat Fauzi Rohman | 244107020067 |
+| 2 | M Firman Aditiasmara | 244107020094 |
+| 3 | M. Adhitya Yusuf Al-Ayyubi | 244107020045 |
 | 4 | Mochamad Reza Firdaus | 244107020 |
-| 5 | Reny Ambarwati | 244107020 |
-| 6 | Sileysa Faedatul Nuraini | 244107020 |
+| 5 | Reny Ambarwati | 244107020066 |
+| 6 | Sileysa Faedatul Nuraini | 24410702031 |
 
 
 ## 2. Tujuan Proyek
@@ -205,6 +205,31 @@ Gambar 11. ETL fact claim lifecycle.
 ![ETL Fact Organization Monthly](images/etl_fact_organization_monthly.jpeg)
 
 Gambar 12. ETL fact organization monthly.
+
+### 8.2 Ringkasan Hasil ETL dan Kolom Data Warehouse
+
+Proses ETL menghasilkan tujuh tabel dimensi dan tiga tabel fakta. Setiap tabel memiliki kolom yang digunakan untuk menyimpan informasi deskriptif maupun data pengukuran untuk kebutuhan analisis Power BI.
+
+#### A. Hasil ETL Tabel Dimensi
+
+| Tabel | Kolom yang Dihasilkan | Keterangan |
+|---|---|---|
+| `dim_date` | `date_key`, `full_date`, `day_of_month`, `month_no`, `month_name`, `quarter_no`, `year_no`, `day_name`, `is_weekend` | Informasi kalender untuk analisis berdasarkan waktu. |
+| `dim_patient` | `patient_key`, `patient_id`, `birth_date`, `marital`, `race`, `ethnicity`, `coverage_payer_name`, `effective_start_date`, `effective_end_date`, `is_current` | Informasi pasien dan riwayat payer dengan penerapan SCD Type 0, Type 1, dan Type 2. |
+| `dim_organization` | `organization_key`, `organization_id`, `organization_name` | Informasi organisasi atau fasilitas pelayanan. |
+| `dim_provider` | `provider_key`, `provider_id`, `provider_name` | Informasi provider atau tenaga medis. |
+| `dim_payer` | `payer_key`, `payer_id`, `payer_name` | Informasi perusahaan payer atau penanggung biaya. |
+| `dim_encounter_type` | `encounter_type_key`, `encounter_class`, `encounter_code`, `encounter_description` | Informasi kategori dan jenis kunjungan. |
+| `dim_reason` | `reason_key`, `reason_code`, `reason_description` | Informasi kode dan deskripsi alasan kunjungan. |
+
+#### B. Hasil ETL Tabel Fakta
+
+| Tabel | Kolom yang Dihasilkan | Keterangan |
+|---|---|---|
+| `fact_encounter` | `encounter_id`, `start_date_key`, `stop_date_key`, `patient_key`, `organization_key`, `provider_key`, `payer_key`, `encounter_type_key`, `reason_key`, `base_encounter_cost`, `total_claim_cost`, `payer_coverage`, `patient_out_of_pocket`, `length_of_stay_hours`, `encounter_count` | Menyimpan transaksi kunjungan pasien beserta informasi biaya dan durasi pelayanan. |
+| `fact_claim_lifecycle` | `claim_id`, `patient_key`, `provider_key`, `charge_date_key`, `first_payment_date_key`, `settled_date_key`, `total_charged`, `total_paid`, `total_adjusted`, `outstanding_amount`, `days_to_first_payment`, `days_to_settlement` | Menyimpan proses siklus klaim mulai dari penagihan hingga penyelesaian pembayaran. |
+| `fact_organization_monthly` | `snapshot_date_key`, `organization_key`, `total_encounters`, `unique_patients`, `total_claim_cost`, `total_payer_coverage`, `avg_length_of_stay_hours` | Menyimpan ringkasan kinerja setiap organisasi berdasarkan periode bulanan. |
+
 
 ## 9. Urutan Eksekusi ETL
 
