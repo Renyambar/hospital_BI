@@ -304,3 +304,16 @@ Dashboard menggunakan tujuh KPI untuk mengevaluasi kunjungan, jangkauan pasien, 
 
 Gambar 13. Contoh visualisasi KPI Power BI.
 
+## 12. Visualisasi Dashboard Power BI
+
+### 12.1 Dokumentasi Visualisasi
+
+| Visual | Tipe | Field yang Digunakan | Fungsi dan Cara Membaca |
+|---|---|---|---|
+| **Daily Patient Visit Trend** | Line Chart | Kategori: `dim_date[full_date]`<br>Nilai: `_Measures[Total Visits]` | Menunjukkan jumlah kunjungan pasien per tanggal. Garis naik dan turun memperlihatkan pola kunjungan harian berdasarkan filter aktif. Dengan default Year 2021, data berakhir pada 19 November 2021 sehingga data bulan November masih bersifat parsial. |
+| **Visits by Encounter Class** | Horizontal Bar Chart | Kategori: `dim_encounter_type[encounter_class]`<br>Nilai: `_Measures[Total Visits]` | Membandingkan volume kunjungan berdasarkan kelas encounter, yaitu `ambulatory`, `inpatient`, `emergency`, `outpatient`, `wellness`, `urgentcare`, dan `Unknown`. Batang diurutkan dari jumlah kunjungan terbanyak. Visual ini menunjukkan volume pelayanan, bukan biaya atau tingkat keparahan. |
+| **Claim Cost by Payer** | Horizontal Bar Chart | Kategori: `dim_payer[payer_name]`<br>Nilai: `_Measures[Total Claim Cost]` | Menampilkan total biaya klaim berdasarkan payer. Label menggunakan satuan juta USD dengan satu angka desimal. Visual ini membantu mengidentifikasi payer dengan beban biaya terbesar, tetapi tidak menunjukkan persentase coverage. Payer `Unknown` dan `NO_INSURANCE` tetap dapat muncul. |
+| **Top 10 Known Visit Reasons** | Horizontal Bar Chart | Kategori: `dim_reason[reason_description]`<br>Nilai: `_Measures[Total Visits]` | Menampilkan sepuluh alasan kunjungan dengan jumlah terbanyak. Visual mengecualikan kategori `Unknown`, kemudian mengambil Top 10 berdasarkan jumlah kunjungan. Dengan demikian, grafik menunjukkan alasan kunjungan yang diketahui, bukan proporsi dari seluruh kunjungan. |
+| **Monthly Claim Cost vs Payer Coverage** | Line Chart (2 Series) | Kategori: `dim_date[month_no]`<br>Nilai: `_Measures[Total Claim Cost]` dan `_Measures[Total Payer Coverage]` | Membandingkan total biaya klaim dan total biaya yang ditanggung payer setiap bulan. Sumbu X menggunakan nomor bulan 1–12 agar urutannya kronologis. Selisih antara kedua garis menunjukkan bagian biaya klaim yang tidak ditanggung payer. |
+
+
