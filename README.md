@@ -42,10 +42,10 @@ OLTP PostgreSQL: oltp_rumahsakit
         |
         | postgres_fdw
         v
-Data Warehouse PostgreSQL: dw_rumahsakit
+Pentaho ETL
         |
         v
-Pentaho ETL
+Data Warehouse PostgreSQL: dw_rumahsakit
         |
         v
 Tabel dimensi dan fakta
@@ -300,17 +300,7 @@ Dashboard menggunakan tujuh KPI untuk mengevaluasi kunjungan, jangkauan pasien, 
 
 ### Visualisasi yang digunakan
 
-| KPI | Visualisasi yang disarankan |
-|---|---|
-| KPI 1 | Line chart dengan bulan dan pertumbuhan kunjungan |
-| KPI 2 | Card atau line chart dengan jumlah pasien unik |
-| KPI 3 | Card atau column chart dengan ALOS |
-| KPI 4 | Card dan clustered bar berdasarkan payer |
-| KPI 5 | Gauge atau card persentase coverage |
-| KPI 6 | Card dan line chart berdasarkan periode penyelesaian |
-| KPI 7 | Card dan column chart untuk outstanding claim |
-
-![Contoh visualisasi KPI](images/Visualisasi-dashboard.png)
+![Contoh visualisasi KPI](images/visualisasi.png)
 
 Gambar 13. Contoh visualisasi KPI Power BI.
 
